@@ -459,6 +459,118 @@
               "allowedWhenDocumentedRangeIncludesValue": true
             }
           }
+        },
+        {
+          "id": "ocps-1.2-four-field-patterns-are-rejected",
+          "type": "parse-reject",
+          "description": "Patterns with fewer than five fields are rejected.",
+          "pattern": "* * * *",
+          "expectations": {
+            "parse": {
+              "result": "reject"
+            }
+          }
+        },
+        {
+          "id": "ocps-1.2-eight-field-patterns-are-rejected",
+          "type": "parse-reject",
+          "description": "Patterns with more than seven fields are rejected.",
+          "pattern": "0 0 0 1 1 * 2025 2025",
+          "expectations": {
+            "parse": {
+              "result": "reject"
+            }
+          }
+        },
+        {
+          "id": "ocps-1.2-year-requires-seconds-field",
+          "type": "parse-reject",
+          "description": "Six fields are always interpreted with a leading seconds field, so a trailing year without seconds lands in the day-of-week field and is out of range.",
+          "pattern": "0 12 1 1 * 2025",
+          "expectations": {
+            "parse": {
+              "result": "reject"
+            }
+          }
+        },
+        {
+          "id": "ocps-1.2-second-out-of-range-is-rejected",
+          "type": "parse-reject",
+          "description": "Second values above 59 are rejected.",
+          "pattern": "60 * * * * *",
+          "expectations": {
+            "parse": {
+              "result": "reject"
+            }
+          }
+        },
+        {
+          "id": "ocps-1.2-stepped-seconds",
+          "type": "datetime-match",
+          "description": "Steps apply to the seconds field.",
+          "pattern": "*/15 * * * * *",
+          "expectations": {
+            "mustMatch": [
+              "2025-03-10 10:15:15",
+              "2025-03-10 10:15:45"
+            ],
+            "mustNotMatch": [
+              "2025-03-10 10:15:10"
+            ]
+          }
+        },
+        {
+          "id": "ocps-1.2-wildcard-year-step-matches-even-years",
+          "type": "datetime-match",
+          "description": "A wildcard year step expands over the standard range starting at 1970.",
+          "pattern": "0 0 0 1 1 * */2",
+          "expectations": {
+            "mustMatch": [
+              "2026-01-01 00:00:00"
+            ],
+            "mustNotMatch": [
+              "2027-01-01 00:00:00"
+            ]
+          }
+        },
+        {
+          "id": "ocps-1.2-day-fields-or-with-year",
+          "type": "datetime-match",
+          "description": "Day-of-month and day-of-week keep OR semantics in seven-field patterns, constrained by the year.",
+          "pattern": "0 0 12 1 * MON 2026",
+          "expectations": {
+            "mustMatch": [
+              "2026-12-01 12:00:00",
+              "2026-12-07 12:00:00"
+            ],
+            "mustNotMatch": [
+              "2026-12-08 12:00:00",
+              "2027-02-01 12:00:00"
+            ]
+          }
+        },
+        {
+          "id": "ocps-1.2-impossible-date-in-year-is-valid",
+          "type": "parse-accept",
+          "description": "An impossible date within a year (February 29th in a non-leap year) is syntactically valid.",
+          "pattern": "0 0 0 29 2 * 2025",
+          "expectations": {
+            "parse": {
+              "result": "accept"
+            }
+          }
+        },
+        {
+          "id": "ocps-1.2-years-after-2199-are-non-portable",
+          "type": "portability",
+          "description": "Years after the standard range are non-portable unless the implementation documents a wider range.",
+          "pattern": "0 0 0 1 1 * 2200",
+          "expectations": {
+            "portability": {
+              "result": "non-portable",
+              "allowedWhenDocumentedRangeIncludesValue": true
+            }
+          }
         }
       ]
     },

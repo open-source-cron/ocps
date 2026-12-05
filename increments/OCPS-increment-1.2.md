@@ -29,17 +29,17 @@ An implementation is "OCPS 1.2 Compliant" if it meets all OCPS 1.1 requirements 
 
 ### 4.1. Optional Second-Level Precision
 
-OCPS 1.2 introduces an optional sixth field at the beginning of the pattern string to represent `seconds`. The standard portable numeric range is `0-59`, and the field supports the expressions defined in OCPS 1.0 Section 5.
+OCPS 1.2 introduces an optional sixth field at the beginning of the pattern string to represent `seconds`. The allowed range is `0-59`, and the field supports the expressions defined in OCPS 1.0 Section 5.
 
 * **6-Field Format:** `SECOND MINUTE HOUR DAY-OF-MONTH MONTH DAY-OF-WEEK`
 * **Behavior:**
     * If the `Second` field is present, the pattern will only match when the seconds of the time also match the specified value.
     * If the `Second` field is omitted (i.e., a 5-field pattern is used), its value implicitly defaults to `0`. An OCPS 1.2 compliant parser MUST NOT fail when parsing a 5-field pattern.
-    * Predefined schedules (e.g., `@daily`) are equivalent to their 5-field pattern with a `second` value of `0`.
+    * Predefined schedules (e.g., `@daily`) are equivalent to their 5-field pattern with a `second` value of `0` and a `year` value of `*`.
 
 ### 4.2. Optional Year-Level Precision
 
-This version also introduces an optional seventh field at the end of the pattern string to represent the `year`. The standard portable range is `1970-2199`. The range starts at `1970` to align with the Unix epoch. The upper bound of `2199` provides a generous window for future scheduling while remaining practical for implementations.
+This version also introduces an optional seventh field at the end of the pattern string to represent the `year`. The standard range is `1970-2199`, as defined in Section 4.4. The range starts at `1970` to align with the Unix epoch. The upper bound of `2199` provides a generous window for future scheduling while remaining practical for implementations.
 
 * **7-Field Format:** `SECOND MINUTE HOUR DAY-OF-MONTH MONTH DAY-OF-WEEK YEAR`
 * **Behavior:**
@@ -50,7 +50,7 @@ This version also introduces an optional seventh field at the end of the pattern
 
 > **Note on Year Stepping:** Within the standard portable range, a wildcard step such as `*/2` expands to `1970-2199/2`, yielding even years (1970, 1972, ..., 2198). To match odd years, use an explicit start: `1971-2199/2` (1971, 1973, ..., 2199). This follows directly from the stepping rules defined in OCPS 1.0 Section 5.1.
 
-> **Extended Ranges:** Implementations MAY extend the year range beyond `1970-2199`. Such extensions are non-standard but permitted for compliant implementations. See OCPS 1.4 Section 4.3.2 for the complete set of requirements governing extended ranges, including the effect on wildcard and stepping expansion.
+> **Extended Ranges:** Implementations MAY extend the year range beyond `1970-2199`. Section 4.4 defines the requirements for such extensions, including the effect on wildcard and stepping expansion.
 
 * **Example Patterns:**
     * `* * * * * *`: Runs every second of every year. (Standard 6-field pattern)
@@ -59,11 +59,37 @@ This version also introduces an optional seventh field at the end of the pattern
     * `0 0 0 1 1 * */2`: Runs at midnight on January 1st of every even year within the standard portable range (1970, 1972, ..., 2198).
     * `0 0 0 1 1 * 1971-2199/2`: Runs at midnight on January 1st of every odd year within the standard portable range (1971, 1973, ..., 2199).
 
-### 4.3. Field Value Summary
+### 4.3. Pattern Structure
+
+This section replaces the structure rule of OCPS 1.1 Section 4.1. A pattern MUST be either a nickname as defined in OCPS 1.1 Section 7 or consist of five, six, or seven fields separated by whitespace. The number of fields determines how the fields are interpreted:
+
+| Fields | Format |
+| :--- | :--- |
+| 5 | `MINUTE HOUR DAY-OF-MONTH MONTH DAY-OF-WEEK` |
+| 6 | `SECOND MINUTE HOUR DAY-OF-MONTH MONTH DAY-OF-WEEK` |
+| 7 | `SECOND MINUTE HOUR DAY-OF-MONTH MONTH DAY-OF-WEEK YEAR` |
+
+* A pattern with any other number of fields MUST be rejected as a parsing error.
+* Fields are positional. The `Second` and `Year` fields are optional only in the sense that the shorter formats exist; the `Year` field cannot be given without the `Second` field.
+* The whitespace rules of OCPS 1.1 Section 4.1 and the character set of OCPS 1.1 Section 4.3 apply to every field-based pattern, whether it has five, six, or seven fields.
+* The day-field semantics of OCPS 1.1 Section 6.1 are unchanged.
+
+### 4.4. Year Range
+
+* **Supported Range:** The standard range for the `Year` field is `1970-2199`. OCPS 1.2 compliant implementations MUST support at least this range. Implementations MUST reject year values outside their documented supported range as a parsing error, as for any out-of-range value (OCPS 1.1 Section 6.2). Without a documented extension, the supported range is `1970-2199`. The finite upper bound also acts as a safeguard against infinite loops when searching for occurrences of patterns that may never match.
+* **Extending the Range:** Implementations MAY support a wider year range than `1970-2199` (e.g., for historical date processing or far-future scheduling). Any such extension MUST satisfy all of the following:
+    1. The lower bound MUST be an even number. This preserves the default parity of stepped expressions such as `*/2`.
+    2. The extension MUST be documented, including the exact supported range.
+    3. Parsing of explicit year values, ranges, lists, wildcards (`*`), and stepped expressions (for example `*/2` and `2000-2100/5`) MUST be performed relative to the implementation's documented supported range.
+    4. For `*` and any expression derived from `*` using stepping, expansion MUST begin at the documented lower bound of the supported range. Therefore, if an implementation extends the range, the set of matching years for such expressions is implementation-defined by that documented range and is not portable beyond the standard `1970-2199` range.
+    5. The documentation MUST note the effect of the implementation's supported range on wildcard and stepping expansion when that range differs from the standard range.
+* **Error Handling:** An attempt to find a scheduled occurrence outside the implementation's documented supported range SHOULD fail with a runtime error or otherwise indicate that no valid run time exists within that range.
+
+### 4.5. Field Value Summary
 
 All special characters and stepping rules defined in OCPS 1.0 Section 5 apply to these fields.
 
-| Field | Required | Standard Portable Range |
+| Field | Required | Allowed Values |
 | :--- | :--- | :--- |
 | **Second** | No | 0-59 |
-| **Year** | No | 1970-2199 |
+| **Year** | No | 1970-2199, or the documented supported range (Section 4.4) |
