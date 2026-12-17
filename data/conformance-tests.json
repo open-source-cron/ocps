@@ -522,7 +522,7 @@
         {
           "id": "ocps-1.2-wildcard-year-step-matches-even-years",
           "type": "datetime-match",
-          "description": "A wildcard year step expands over the standard range starting at 1970.",
+          "description": "A wildcard year step of 2 matches even years in every implementation (the anchor year is always even).",
           "pattern": "0 0 0 1 1 * */2",
           "expectations": {
             "mustMatch": [
@@ -569,6 +569,56 @@
             "portability": {
               "result": "non-portable",
               "allowedWhenDocumentedRangeIncludesValue": true
+            }
+          }
+        },
+        {
+          "id": "ocps-1.2-nicknames-have-zero-seconds",
+          "type": "datetime-match",
+          "description": "Nicknames are equivalent to patterns with a Second value of 0.",
+          "pattern": "@hourly",
+          "expectations": {
+            "mustMatch": [
+              "2025-03-10 10:00:00"
+            ],
+            "mustNotMatch": [
+              "2025-03-10 10:00:30"
+            ]
+          }
+        },
+        {
+          "id": "ocps-1.2-year-step-over-explicit-range",
+          "type": "datetime-match",
+          "description": "A step over an explicit year range begins at the range start.",
+          "pattern": "0 0 0 1 1 * 2024-2199/4",
+          "expectations": {
+            "mustMatch": [
+              "2028-01-01 00:00:00"
+            ],
+            "mustNotMatch": [
+              "2026-01-01 00:00:00"
+            ]
+          }
+        },
+        {
+          "id": "ocps-1.2-reversed-year-range-is-rejected",
+          "type": "parse-reject",
+          "description": "A year range whose start is greater than its end is rejected.",
+          "pattern": "0 0 0 1 1 * 2030-2025",
+          "expectations": {
+            "parse": {
+              "result": "reject"
+            }
+          }
+        },
+        {
+          "id": "ocps-1.2-tab-separated-seven-field-pattern",
+          "type": "parse-accept",
+          "description": "Whitespace rules apply to seven-field patterns.",
+          "pattern": "\t0  0\t0 1 1 * 2025 ",
+          "expectations": {
+            "parse": {
+              "result": "accept"
             }
           }
         }

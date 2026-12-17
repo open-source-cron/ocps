@@ -72,4 +72,4 @@ Establishing clear boundaries and calendar semantics is essential for predictabl
 
 * **Calendar System:** It is RECOMMENDED that implementations use a single, well-defined calendar system for all date calculations. The Proleptic Gregorian calendar is the preferred choice, as it applies Gregorian leap year rules consistently to dates both in the future and before its historical adoption.
 
-* **Supported Range:** The supported range of the `Year` field, including the requirements for extending it beyond the standard range `1970-2199` and the handling of occurrences outside it, is defined in OCPS 1.2 Section 4.4.
+* **Supported Range:** The supported range of the `Year` field, including the requirements for extending it beyond the standard range `1970-2199` and the handling of occurrences outside it, is defined in [OCPS 1.2](../specifications/OCPS-1.2.md) Section 8.3.
