@@ -26,9 +26,9 @@ This table shows the percentage of the 17 libraries listed below that meet diffe
 | **Conformance Level** | **OCPS 1.0** | **OCPS 1.1** | **OCPS 1.2** | **OCPS 1.3** | **OCPS 1.4** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Any Feature Adoption | **100%** | **41%** | **82%** | **53%** | **47%** |
-| Full Feature Adoption | **65%** | **41%** | **76%** | **47%** | **6%** |
-| Any Conformance (Cumulative) | **100%** | **35%** | **24%** | **12%** | **6%** |
-| Full Conformance (Cumulative) | **65%** | **35%** | **24%** | **6%** | **0%** |
+| Full Feature Adoption | **59%** | **29%** | **0%** | **47%** | **6%** |
+| Any Conformance (Cumulative) | **100%** | **29%** | **6%** | **0%** | **0%** |
+| Full Conformance (Cumulative) | **59%** | **18%** | **0%** | **0%** | **0%** |
 
 ### Specifications
 
@@ -40,48 +40,49 @@ This table shows the percentage of the 17 libraries listed below that meet diffe
 
 | **System Cron Daemons** | **OCPS 1.0** | **OCPS 1.1** | **OCPS 1.2** | **OCPS 1.3** | **OCPS 1.4** | **Notes** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **cronie** | ✅ | ✅ | ✅ | ❌ | ❌ | A fork of Vixie-cron. Supports nicknames and seconds. [3][4] |
+| **cronie** | ✅ | ✅ | ❌ | ❌ | ❌ | A fork of Vixie-cron. Supports nicknames. No seconds or year field. [3][4] |
 | **vixie-cron / isc-cron** | ✅ | ✅ | ❌ | ❌ | ❌ | The de facto standard for system cron. [1][2][5] |
 | **dcron** | ✅ | ✅ | ❌ | ❌ | ❌ | A simple and lightweight implementation that supports nicknames. [6] |
+| **Power Manager** | ✅ | ✅ | ✅ | ❌ | ✅ | Commercial automation and scheduling tool that includes a cron trigger. [23] |
 
 ### Java Libraries
 
 | **Java Libraries** | **OCPS 1.0** | **OCPS 1.1** | **OCPS 1.2** | **OCPS 1.3** | **OCPS 1.4** | **Notes** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Spring Framework (`@Scheduled`)** | 🟡 | ❌ | ✅ | ✅ | 🟡 | Supports seconds, `L`, `W`, `#`. Uses `AND` logic for date fields. `?` is a wildcard. No nicknames. [7] |
-| **Quartz** | 🟡 | ❌ | ✅ | ✅ | 🟡 | Original source for `L`, `W`, `#`. Does not allow combining dom and dow, but requires `?` to disambiguate date fields. No nicknames. [8][9] |
+| **Spring Framework (`@Scheduled`)** | 🟡 | ❌ | 🟡 | ✅ | 🟡 | Supports seconds, `L`, `W`, `#`. Requires exactly six fields (no five-field patterns, no year). Uses `AND` logic for date fields. `?` is a wildcard. No nicknames. [7] |
+| **Quartz** | 🟡 | ❌ | 🟡 | ✅ | 🟡 | Original source for `L`, `W`, `#`. Does not allow combining dom and dow, but requires `?` to disambiguate date fields. Requires six or seven fields (no five-field patterns); years `1970-2099`. No nicknames. [8][9] |
 
 ### .NET Libraries
 
 | **.NET Libraries** | **OCPS 1.0** | **OCPS 1.1** | **OCPS 1.2** | **OCPS 1.3** | **OCPS 1.4** | **Notes** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Cronos** | 🟡 | ✅ | ✅ | ✅ | 🟡 | Supports seconds, nicknames, and advanced characters. Uses `AND` logic for date fields. [11] |
+| **Cronos** | 🟡 | ✅ | 🟡 | ✅ | 🟡 | Supports nicknames and advanced characters. Seconds only with `CronFormat.IncludeSeconds`; no year field. Uses `AND` logic for date fields. [11] |
 | **Coravel** | ✅ | ❌ | ❌ | ❌ | ❌ | Provides basic cron string support but encourages a fluent API. |
 
 ### Rust Libraries
 
 | **Rust Libraries** | **OCPS 1.0** | **OCPS 1.1** | **OCPS 1.2** | **OCPS 1.3** | **OCPS 1.4** | **Notes** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **croner-rust** | ✅ | ✅ | ✅ | ✅ | 🟡 | Allows `?` as an alias for `*`. [12] |
-| **cron** | 🟡 | ❌ | ✅ | ❌ | ❌ | Weekday numbering differs. Supports seconds but not nicknames or other extended features. [13][14] |
+| **croner-rust** | ✅ | 🟡 | 🟡 | ✅ | 🟡 | Allows `?` as an alias for `*`. Nicknames are case-insensitive (`@Daily` is accepted). [12] |
+| **cron** | 🟡 | ❌ | 🟡 | ❌ | ❌ | Weekday numbering differs. Requires the seconds field (no five-field patterns); years `1970-2100`. No nicknames or other extended features. [13][14] |
 | **saffron** | 🟡 | ❌ | 🟡 | ✅ | 🟡 | Quartz-like, uses `AND` logic for date fields. Does not support seconds. Weekday numbering differs. [15][16] |
 
 ### Go Libraries
 
 | **Go Libraries** | **OCPS 1.0** | **OCPS 1.1** | **OCPS 1.2** | **OCPS 1.3** | **OCPS 1.4** | **Notes** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **gocron (`robfig/cron`)** | ✅ | ✅ | ✅ | ❌ | 🟡 | Supports seconds & nicknames. `?` is alias for `*`. No `L`, `W`, `#`. [17] |
-| **go-quartz** | 🟡 | ❌ | ✅ | ✅ | ❌ | Requiring `?` to disambiguate date fields. No nicknames. [18] |
+| **robfig/cron (v3)** | 🟡 | ✅ | 🟡 | ❌ | 🟡 | Day of week is `0-6` (`7` is rejected). Supports nicknames. Five fields by default; seconds only with `WithSeconds()`; no year field. `?` is alias for `*`. No `L`, `W`, `#`. Also used by go-co-op/gocron. [17] |
+| **go-quartz** | 🟡 | ❌ | 🟡 | ✅ | ❌ | Requiring `?` to disambiguate date fields. Requires six or seven fields (no five-field patterns). No nicknames. [18] |
 
 ### JavaScript / TypeScript Libraries
 
 | **JavaScript / TypeScript Libraries** | **OCPS 1.0** | **OCPS 1.1** | **OCPS 1.2** | **OCPS 1.3** | **OCPS 1.4** | **Notes** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **croner (JS/TS)** | ✅ | ✅ | ✅ | 🟡 | ✅ | Defaults to OCPS `OR` logic. `W` is not supported. `?` is for substitution. Provides an optional `AND` mode. [19] |
-| **node-schedule** | ✅ | ❌ | ✅ | ❌ | ❌ | Supports seconds but not nicknames or other extended syntax. |
-| **node-cron** | ✅ | ❌ | ✅ | ❌ | ❌ | Supports seconds. |
-| **cron (npm)** | ✅ | ❌ | ✅ | ❌ | ❌ | Supports seconds. [20][21] |
-| **cron-parser** | ✅ | ❌ | ✅ | ✅ | 🟡 | Supports seconds, `L`, `#`. `?` is alias for `*`. No `W` or nicknames. [22] |
+| **croner (JS/TS)** | ✅ | 🟡 | 🟡 | 🟡 | ✅ | Defaults to OCPS `OR` logic. Nicknames are case-insensitive (`@Daily` is accepted). `W` is not supported. `?` is for substitution. Provides an optional `AND` mode. [19] |
+| **node-schedule** | ✅ | ❌ | 🟡 | ❌ | ❌ | Supports seconds but no year field, nicknames or other extended syntax. |
+| **node-cron** | ✅ | ❌ | 🟡 | ❌ | ❌ | Supports seconds. No year field. |
+| **cron (npm)** | ✅ | ❌ | 🟡 | ❌ | ❌ | Supports seconds. No year field. [20][21] |
+| **cron-parser** | ✅ | ❌ | 🟡 | ✅ | 🟡 | Supports seconds, `L`, `#`. No year field. `?` is alias for `*`. No `W` or nicknames. [22] |
 
 ### PHP Libraries
 
@@ -99,7 +100,7 @@ This table shows the percentage of the 17 libraries listed below that meet diffe
 
 | **Ruby Libraries** | **OCPS 1.0** | **OCPS 1.1** | **OCPS 1.2** | **OCPS 1.3** | **OCPS 1.4** | **Notes** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Sidekiq-Cron** | ✅ | ✅ | ✅ | ❌ | ❌ | Supports seconds and natural language parsing via the Fugit gem. No support for `L`, `W`, `#`. |
+| **Sidekiq-Cron** | ✅ | ✅ | 🟡 | ❌ | ❌ | Supports seconds and natural language parsing via the Fugit gem. No year field. No support for `L`, `W`, `#`. |
 
 
 ## References
@@ -127,9 +128,10 @@ This table shows the percentage of the 17 libraries listed below that meet diffe
 | 20 | <https://www.npmjs.com/package/cron> |
 | 21 | <https://npm-compare.com/cron,node-cron,node-schedule> |
 | 22 | <https://www.npmjs.com/package/cron-parser> |
+| 23 | <https://dssw.co.uk/powermanager/> |
 
 
 ---
-*This document is automatically generated from [data/conformance.json](./data/conformance.json) on 2025-10-28.*
+*This document is automatically generated from [data/conformance.json](./data/conformance.json) on 2026-12-18.*
 
 *This table is based on analysis of official documentation and community knowledge. For the most accurate details, please refer to the documentation of the respective libraries.*

@@ -1,6 +1,6 @@
 # OCPS: The Open Cron Pattern Specification
 
-**📘 [Read the OCPS 1.1 Specification](./specifications/OCPS-1.1.md)** — The official 1.1 release is now available! ([OCPS 1.0](./specifications/OCPS-1.0.md) remains published.) Also available at **[ocps.56k.guru](https://ocps.56k.guru)**.
+**📘 [Read the OCPS 1.2 Specification](./specifications/OCPS-1.2.md)** — The official 1.2 release is now available! ([OCPS 1.1](./specifications/OCPS-1.1.md) and [OCPS 1.0](./specifications/OCPS-1.0.md) remain published.) Also available at **[ocps.56k.guru](https://ocps.56k.guru)**.
 
 ---
 
@@ -46,7 +46,7 @@ Progress for each iteration is tracked through [milestones](https://github.com/o
 | :--- | :---: | :---: | :--- | :--- | :--- |
 | **1.4** | DRAFT | N/A | Logical & Implementation Semantics | [1.4 Increment](./increments/OCPS-increment-1.4.md) | N/A |
 | **1.3** | DRAFT | N/A | Advanced Calendar Scheduling | [1.3 Increment](./increments/OCPS-increment-1.3.md) | N/A |
-| **1.2** | DRAFT | N/A | Second and Year-Level Precision | [1.2 Increment](./increments/OCPS-increment-1.2.md) | N/A |
+| **1.2** | **FINAL** | 1 | Second and Year-Level Precision | N/A | **[OCPS 1.2](./specifications/OCPS-1.2.md)** |
 | **1.1** | **FINAL** | 1 | Predefined Schedules | N/A | **[OCPS 1.1](./specifications/OCPS-1.1.md)** |
 | **1.0** | **FINAL** | 3 | The Baseline | N/A | **[OCPS 1.0](./specifications/OCPS-1.0.md)** |
 

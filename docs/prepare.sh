@@ -29,7 +29,7 @@ page() {
   } > "$to"
 }
 
-# Links between files in the same directory: ./OCPS-1.0.md and ./OCPS-increment-1.2.md
+# Links between files in the same directory: ./OCPS-1.0.md and ./OCPS-increment-1.3.md
 local_links() {
   sed -E -i \
     -e "s#\]\(\./OCPS-increment-([0-9.]+)\.md#](/drafts/ocps-\1/#g" \
