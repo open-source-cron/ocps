@@ -522,7 +522,7 @@
         {
           "id": "ocps-1.2-wildcard-year-step-matches-even-years",
           "type": "datetime-match",
-          "description": "A wildcard year step of 2 matches even years in every implementation (the anchor year is always even).",
+          "description": "A wildcard year step of 2 matches the even years.",
           "pattern": "0 0 0 1 1 * */2",
           "expectations": {
             "mustMatch": [
@@ -619,6 +619,46 @@
           "expectations": {
             "parse": {
               "result": "accept"
+            }
+          }
+        },
+        {
+          "id": "ocps-1.2-wildcard-year-step-matches-years-divisible-by-step",
+          "type": "datetime-match",
+          "description": "A wildcard year step matches the years divisible by the step, independent of the supported range.",
+          "pattern": "0 0 0 1 1 * */4",
+          "expectations": {
+            "mustMatch": [
+              "2028-01-01 00:00:00"
+            ],
+            "mustNotMatch": [
+              "1970-01-01 00:00:00",
+              "2026-01-01 00:00:00"
+            ]
+          }
+        },
+        {
+          "id": "ocps-1.2-year-range-step-matches-odd-years",
+          "type": "datetime-match",
+          "description": "A step over an explicit year range starting at an odd year matches the odd years.",
+          "pattern": "0 0 0 1 1 * 1971-2199/2",
+          "expectations": {
+            "mustMatch": [
+              "2027-01-01 00:00:00"
+            ],
+            "mustNotMatch": [
+              "2026-01-01 00:00:00"
+            ]
+          }
+        },
+        {
+          "id": "ocps-1.2-year-step-zero-is-rejected",
+          "type": "parse-reject",
+          "description": "A year step of 0 is rejected.",
+          "pattern": "0 0 0 1 1 * */0",
+          "expectations": {
+            "parse": {
+              "result": "reject"
             }
           }
         }

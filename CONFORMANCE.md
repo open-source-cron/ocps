@@ -26,9 +26,9 @@ This table shows the percentage of the 17 libraries listed below that meet diffe
 | **Conformance Level** | **OCPS 1.0** | **OCPS 1.1** | **OCPS 1.2** | **OCPS 1.3** | **OCPS 1.4** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Any Feature Adoption | **100%** | **41%** | **82%** | **53%** | **47%** |
-| Full Feature Adoption | **65%** | **41%** | **12%** | **47%** | **6%** |
-| Any Conformance (Cumulative) | **100%** | **35%** | **24%** | **12%** | **6%** |
-| Full Conformance (Cumulative) | **65%** | **35%** | **12%** | **6%** | **0%** |
+| Full Feature Adoption | **59%** | **29%** | **0%** | **47%** | **6%** |
+| Any Conformance (Cumulative) | **100%** | **29%** | **6%** | **0%** | **0%** |
+| Full Conformance (Cumulative) | **59%** | **18%** | **0%** | **0%** | **0%** |
 
 ### Specifications
 
@@ -63,7 +63,7 @@ This table shows the percentage of the 17 libraries listed below that meet diffe
 
 | **Rust Libraries** | **OCPS 1.0** | **OCPS 1.1** | **OCPS 1.2** | **OCPS 1.3** | **OCPS 1.4** | **Notes** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **croner-rust** | ✅ | ✅ | ✅ | ✅ | 🟡 | Allows `?` as an alias for `*`. [12] |
+| **croner-rust** | ✅ | 🟡 | 🟡 | ✅ | 🟡 | Allows `?` as an alias for `*`. Nicknames are case-insensitive (`@Daily` is accepted). [12] |
 | **cron** | 🟡 | ❌ | 🟡 | ❌ | ❌ | Weekday numbering differs. Requires the seconds field (no five-field patterns); years `1970-2100`. No nicknames or other extended features. [13][14] |
 | **saffron** | 🟡 | ❌ | 🟡 | ✅ | 🟡 | Quartz-like, uses `AND` logic for date fields. Does not support seconds. Weekday numbering differs. [15][16] |
 
@@ -71,14 +71,14 @@ This table shows the percentage of the 17 libraries listed below that meet diffe
 
 | **Go Libraries** | **OCPS 1.0** | **OCPS 1.1** | **OCPS 1.2** | **OCPS 1.3** | **OCPS 1.4** | **Notes** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **robfig/cron (v3)** | ✅ | ✅ | 🟡 | ❌ | 🟡 | Supports nicknames. Five fields by default; seconds only with `WithSeconds()`; no year field. `?` is alias for `*`. No `L`, `W`, `#`. Also used by go-co-op/gocron. [17] |
+| **robfig/cron (v3)** | 🟡 | ✅ | 🟡 | ❌ | 🟡 | Day of week is `0-6` (`7` is rejected). Supports nicknames. Five fields by default; seconds only with `WithSeconds()`; no year field. `?` is alias for `*`. No `L`, `W`, `#`. Also used by go-co-op/gocron. [17] |
 | **go-quartz** | 🟡 | ❌ | 🟡 | ✅ | ❌ | Requiring `?` to disambiguate date fields. Requires six or seven fields (no five-field patterns). No nicknames. [18] |
 
 ### JavaScript / TypeScript Libraries
 
 | **JavaScript / TypeScript Libraries** | **OCPS 1.0** | **OCPS 1.1** | **OCPS 1.2** | **OCPS 1.3** | **OCPS 1.4** | **Notes** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **croner (JS/TS)** | ✅ | ✅ | ✅ | 🟡 | ✅ | Defaults to OCPS `OR` logic. `W` is not supported. `?` is for substitution. Provides an optional `AND` mode. [19] |
+| **croner (JS/TS)** | ✅ | 🟡 | 🟡 | 🟡 | ✅ | Defaults to OCPS `OR` logic. Nicknames are case-insensitive (`@Daily` is accepted). `W` is not supported. `?` is for substitution. Provides an optional `AND` mode. [19] |
 | **node-schedule** | ✅ | ❌ | 🟡 | ❌ | ❌ | Supports seconds but no year field, nicknames or other extended syntax. |
 | **node-cron** | ✅ | ❌ | 🟡 | ❌ | ❌ | Supports seconds. No year field. |
 | **cron (npm)** | ✅ | ❌ | 🟡 | ❌ | ❌ | Supports seconds. No year field. [20][21] |
@@ -132,6 +132,6 @@ This table shows the percentage of the 17 libraries listed below that meet diffe
 
 
 ---
-*This document is automatically generated from [data/conformance.json](./data/conformance.json) on 2026-12-17.*
+*This document is automatically generated from [data/conformance.json](./data/conformance.json) on 2026-12-18.*
 
 *This table is based on analysis of official documentation and community knowledge. For the most accurate details, please refer to the documentation of the respective libraries.*

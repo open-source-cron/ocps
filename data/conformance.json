@@ -38,7 +38,7 @@
     {
       "name": "Rust Libraries",
       "items": [
-        { "name": "croner-rust", "compliance": { "1.0": "full", "1.1": "full", "1.2": "full", "1.3": "full", "1.4": "partial" }, "notes": "Allows `?` as an alias for `*`.", "references": [12] },
+        { "name": "croner-rust", "compliance": { "1.0": "full", "1.1": "partial", "1.2": "partial", "1.3": "full", "1.4": "partial" }, "notes": "Allows `?` as an alias for `*`. Nicknames are case-insensitive (`@Daily` is accepted).", "references": [12] },
         { "name": "cron", "compliance": { "1.0": "partial", "1.1": "none", "1.2": "partial", "1.3": "none", "1.4": "none" }, "notes": "Weekday numbering differs. Requires the seconds field (no five-field patterns); years `1970-2100`. No nicknames or other extended features.", "references": [13, 14] },
         { "name": "saffron", "compliance": { "1.0": "partial", "1.1": "none", "1.2": "partial", "1.3": "full", "1.4": "partial" }, "notes": "Quartz-like, uses `AND` logic for date fields. Does not support seconds. Weekday numbering differs.", "references": [15, 16] }
       ]
@@ -46,14 +46,14 @@
     {
       "name": "Go Libraries",
       "items": [
-        { "name": "robfig/cron (v3)", "compliance": { "1.0": "full", "1.1": "full", "1.2": "partial", "1.3": "none", "1.4": "partial" }, "notes": "Supports nicknames. Five fields by default; seconds only with `WithSeconds()`; no year field. `?` is alias for `*`. No `L`, `W`, `#`. Also used by go-co-op/gocron.", "references": [17] },
+        { "name": "robfig/cron (v3)", "compliance": { "1.0": "partial", "1.1": "full", "1.2": "partial", "1.3": "none", "1.4": "partial" }, "notes": "Day of week is `0-6` (`7` is rejected). Supports nicknames. Five fields by default; seconds only with `WithSeconds()`; no year field. `?` is alias for `*`. No `L`, `W`, `#`. Also used by go-co-op/gocron.", "references": [17] },
         { "name": "go-quartz", "compliance": { "1.0": "partial", "1.1": "none", "1.2": "partial", "1.3": "full", "1.4": "none" }, "notes": "Requiring `?` to disambiguate date fields. Requires six or seven fields (no five-field patterns). No nicknames.", "references": [18] }
       ]
     },
     {
       "name": "JavaScript / TypeScript Libraries",
       "items": [
-        { "name": "croner (JS/TS)", "compliance": { "1.0": "full", "1.1": "full", "1.2": "full", "1.3": "partial", "1.4": "full" }, "notes": "Defaults to OCPS `OR` logic. `W` is not supported. `?` is for substitution. Provides an optional `AND` mode.", "references": [19] },
+        { "name": "croner (JS/TS)", "compliance": { "1.0": "full", "1.1": "partial", "1.2": "partial", "1.3": "partial", "1.4": "full" }, "notes": "Defaults to OCPS `OR` logic. Nicknames are case-insensitive (`@Daily` is accepted). `W` is not supported. `?` is for substitution. Provides an optional `AND` mode.", "references": [19] },
         { "name": "node-schedule", "compliance": { "1.0": "full", "1.1": "none", "1.2": "partial", "1.3": "none", "1.4": "none" }, "notes": "Supports seconds but no year field, nicknames or other extended syntax." },
         { "name": "node-cron", "compliance": { "1.0": "full", "1.1": "none", "1.2": "partial", "1.3": "none", "1.4": "none" }, "notes": "Supports seconds. No year field." },
         { "name": "cron (npm)", "compliance": { "1.0": "full", "1.1": "none", "1.2": "partial", "1.3": "none", "1.4": "none" }, "notes": "Supports seconds. No year field.", "references": [20, 21] },
