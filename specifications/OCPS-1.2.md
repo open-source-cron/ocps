@@ -2,7 +2,7 @@
 
 **Status:** FINAL  
 **Revision:** 1  
-**Date:** 2026-12-18
+**Date:** 2026-12-23
 
 ## 1. Introduction
 
@@ -221,4 +221,4 @@ The optional `Year` field is the last field of a seven-field pattern. It support
 
 | Revision | Date | Author(s) | Description of Changes |
 | :--- | :--- | :--- | :--- |
-| 1 | 2026-12-18 | The OCPS Authors | Initial publication of the 1.2 specification. Includes OCPS 1.1 revision 1 and OCPS 1.0 revision 3. Adds the optional `Second` and `Year` fields, six- and seven-field patterns, the standard year range `1970-2199`, wildcard year steps (`*/N` matches years divisible by `N`) and the rules for extending the range. |
+| 1 | 2026-12-23 | The OCPS Authors | Initial publication of the 1.2 specification. Includes OCPS 1.1 revision 1 and OCPS 1.0 revision 3. Adds the optional `Second` and `Year` fields, six- and seven-field patterns, the standard year range `1970-2199`, wildcard year steps (`*/N` matches years divisible by `N`) and the rules for extending the range. |
