@@ -5,7 +5,7 @@
 
 ## 1. Introduction
 
-This document defines version 1.3 of the Open Cron Pattern Specification (OCPS). It is a backward-compatible superset of [OCPS 1.2](./OCPS-increment-1.2.md).
+This document defines version 1.3 of the Open Cron Pattern Specification (OCPS). It is a backward-compatible superset of [OCPS 1.2](../specifications/OCPS-1.2.md).
 
 This version introduces powerful modifiers for complex monthly scheduling scenarios, including `L` (last), `#` (nth), and `W` (closest weekday).
 
@@ -26,6 +26,8 @@ An implementation is "OCPS 1.3 Compliant" if it meets all OCPS 1.2 requirements 
 -----
 
 ## 4. New Special Characters in OCPS 1.3
+
+The `L` and `W` modifiers defined in this section MUST be treated as case-sensitive.
 
 ### 4.1. `L` (Last) Modifier
 The `L` character can be used in the `Day of Month` and `Day of Week` fields.
