@@ -56,7 +56,7 @@ This table shows the percentage of the 17 libraries listed below that meet diffe
 
 | **.NET Libraries** | **OCPS 1.0** | **OCPS 1.1** | **OCPS 1.2** | **OCPS 1.3** | **OCPS 1.4** | **Notes** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Cronos** | 🟡 | ✅ | 🟡 | ✅ | 🟡 | Supports nicknames and advanced characters. Seconds only with `CronFormat.IncludeSeconds`; no year field. Uses `AND` logic for date fields. [11] |
+| **Cronos** | 🟡 | ✅ | 🟡 | 🟡 | 🟡 | Supports nicknames and advanced characters. Seconds only with `CronFormat.IncludeSeconds`; no year field. Uses `AND` logic for date fields. `W` only on a single day, not in lists (`1W,15W` is rejected). [11] |
 | **Coravel** | ✅ | ❌ | ❌ | ❌ | ❌ | Provides basic cron string support but encourages a fluent API. |
 
 ### Rust Libraries
@@ -78,7 +78,7 @@ This table shows the percentage of the 17 libraries listed below that meet diffe
 
 | **JavaScript / TypeScript Libraries** | **OCPS 1.0** | **OCPS 1.1** | **OCPS 1.2** | **OCPS 1.3** | **OCPS 1.4** | **Notes** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **croner (JS/TS)** | ✅ | 🟡 | 🟡 | 🟡 | ✅ | Defaults to OCPS `OR` logic. Nicknames are case-insensitive (`@Daily` is accepted). `W` is not supported. `?` is for substitution. Provides an optional `AND` mode. [19] |
+| **croner (JS/TS)** | ✅ | 🟡 | 🟡 | ✅ | ✅ | Defaults to OCPS `OR` logic. Nicknames are case-insensitive (`@Daily` is accepted). `?` is for substitution. Provides an optional `AND` mode. [19] |
 | **node-schedule** | ✅ | ❌ | 🟡 | ❌ | ❌ | Supports seconds but no year field, nicknames or other extended syntax. |
 | **node-cron** | ✅ | ❌ | 🟡 | ❌ | ❌ | Supports seconds. No year field. |
 | **cron (npm)** | ✅ | ❌ | 🟡 | ❌ | ❌ | Supports seconds. No year field. [20][21] |
@@ -132,6 +132,6 @@ This table shows the percentage of the 17 libraries listed below that meet diffe
 
 
 ---
-*This document is automatically generated from [data/conformance.json](./data/conformance.json) on 2026-12-18.*
+*This document is automatically generated from [data/conformance.json](./data/conformance.json) on 2026-12-24.*
 
 *This table is based on analysis of official documentation and community knowledge. For the most accurate details, please refer to the documentation of the respective libraries.*

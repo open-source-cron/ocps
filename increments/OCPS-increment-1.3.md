@@ -63,7 +63,11 @@ The `W` character can be used in the `Day of Month` field to find the closest we
 * **Month Boundary Example (`1W`):** `0 12 1W * *` will trigger at noon on the closest weekday to the 1st of the month.
     * If the 1st is a Saturday, it triggers on **Monday the 3rd**, as moving to the previous month is not allowed.
 
-* **Constraint:** The `W` character is a modifier for a single day and cannot be used with ranges or lists. For example, `1-15W` is an invalid pattern.
+* **Constraint:** `W` modifies a single day number (1-31). It cannot be combined with a range, a step or a wildcard: `1-15W`, `1W/2`, `*/5W` and `*W` are invalid, as are `W` on its own and day numbers outside 1-31 (such as `0W` or `32W`).
+
+* **Lists:** A `W`-modified day can be an item in a list. Each item is evaluated on its own, as for any other list (see OCPS 1.0), and the field matches the union of the items. A list can also contain plain values, ranges, `L` and `LW`.
+    * **Example:** `0 12 1W,15W,LW * *` triggers at noon on the weekdays closest to the 1st and the 15th, and on the last weekday of the month.
+    * If two items resolve to the same day (for example `1W,2W` when the 1st is a Saturday), the job runs once on that day.
 
 #### 4.3.1. Behavior with Non-Existing Days
 
@@ -82,4 +86,4 @@ To schedule on the last weekday of every month regardless of month length, combi
 * **Example:** `0 12 LW * *` triggers at noon on the last weekday of the month.
     * If the last day is a weekday, it triggers on that day.
     * If the last day is a weekend, it triggers on the preceding Friday.
-* **Invalid combinations:** Other `L`/`W` combinations in the `Day of Month` field (such as `1LW`, `L1W`, `LLW`, ranges involving `LW` like `L-LW`, or lists such as `LW,15W`) are INVALID and **MUST NOT** be accepted by compliant parsers. Only the bare `LW` token and numeric-`W` forms (e.g., `15W`) are valid.
+* **Invalid combinations:** In the `Day of Month` field, `LW` is valid only as a whole list item. Other `L`/`W` combinations (such as `1LW`, `L1W`, `LLW` or `WL`), and ranges or steps that involve `L`, `LW` or a `W`-modified day (such as `L-LW` or `LW/2`), are INVALID and **MUST NOT** be accepted by compliant parsers.

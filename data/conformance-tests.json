@@ -747,6 +747,89 @@
               "result": "reject"
             }
           }
+        },
+        {
+          "id": "ocps-1.3-closest-weekday-to-nonexistent-day",
+          "type": "datetime-match",
+          "description": "A W day that does not exist in a month does not match in that month. 2025-08-31 is a Sunday, so 31W moves back to Friday the 29th instead of crossing into September. April has no 31st.",
+          "pattern": "0 12 31W * *",
+          "expectations": {
+            "mustMatch": [
+              "2025-08-29 12:00:00"
+            ],
+            "mustNotMatch": [
+              "2025-08-31 12:00:00",
+              "2025-09-01 12:00:00",
+              "2025-04-30 12:00:00"
+            ]
+          }
+        },
+        {
+          "id": "ocps-1.3-last-weekday-of-month-lw",
+          "type": "datetime-match",
+          "description": "LW is the last weekday of the month. 2025-05-31 is a Saturday.",
+          "pattern": "0 12 LW * *",
+          "expectations": {
+            "mustMatch": [
+              "2025-04-30 12:00:00",
+              "2025-05-30 12:00:00"
+            ],
+            "mustNotMatch": [
+              "2025-05-31 12:00:00",
+              "2025-04-29 12:00:00"
+            ]
+          }
+        },
+        {
+          "id": "ocps-1.3-w-in-list",
+          "type": "datetime-match",
+          "description": "W-modified days and LW can be list items, each evaluated on its own. In June 2025 the 1st and 15th are Sundays and the 30th is a Monday.",
+          "pattern": "0 12 1W,15W,LW * *",
+          "expectations": {
+            "mustMatch": [
+              "2025-06-02 12:00:00",
+              "2025-06-16 12:00:00",
+              "2025-06-30 12:00:00"
+            ],
+            "mustNotMatch": [
+              "2025-06-01 12:00:00",
+              "2025-06-15 12:00:00",
+              "2025-06-27 12:00:00"
+            ]
+          }
+        },
+        {
+          "id": "ocps-1.3-w-cannot-be-combined-with-step",
+          "type": "parse-reject",
+          "description": "The W modifier cannot be combined with a step.",
+          "pattern": "0 12 1W/2 * *",
+          "expectations": {
+            "parse": {
+              "result": "reject"
+            }
+          }
+        },
+        {
+          "id": "ocps-1.3-w-requires-a-day",
+          "type": "parse-reject",
+          "description": "W on its own is not a valid day-of-month value.",
+          "pattern": "0 12 W * *",
+          "expectations": {
+            "parse": {
+              "result": "reject"
+            }
+          }
+        },
+        {
+          "id": "ocps-1.3-invalid-l-w-combination",
+          "type": "parse-reject",
+          "description": "LW is a token of its own; other L and W combinations are invalid.",
+          "pattern": "0 12 L1W * *",
+          "expectations": {
+            "parse": {
+              "result": "reject"
+            }
+          }
         }
       ]
     },
