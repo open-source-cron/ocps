@@ -31,7 +31,7 @@
     {
       "name": ".NET Libraries",
       "items": [
-        { "name": "Cronos", "compliance": { "1.0": "partial", "1.1": "full", "1.2": "partial", "1.3": "full", "1.4": "partial" }, "notes": "Supports nicknames and advanced characters. Seconds only with `CronFormat.IncludeSeconds`; no year field. Uses `AND` logic for date fields.", "references": [11] },
+        { "name": "Cronos", "compliance": { "1.0": "partial", "1.1": "full", "1.2": "partial", "1.3": "partial", "1.4": "partial" }, "notes": "Supports nicknames and advanced characters. Seconds only with `CronFormat.IncludeSeconds`; no year field. Uses `AND` logic for date fields. `W` only on a single day, not in lists (`1W,15W` is rejected).", "references": [11] },
         { "name": "Coravel", "compliance": { "1.0": "full", "1.1": "none", "1.2": "none", "1.3": "none", "1.4": "none" }, "notes": "Provides basic cron string support but encourages a fluent API." }
       ]
     },
@@ -53,7 +53,7 @@
     {
       "name": "JavaScript / TypeScript Libraries",
       "items": [
-        { "name": "croner (JS/TS)", "compliance": { "1.0": "full", "1.1": "partial", "1.2": "partial", "1.3": "partial", "1.4": "full" }, "notes": "Defaults to OCPS `OR` logic. Nicknames are case-insensitive (`@Daily` is accepted). `W` is not supported. `?` is for substitution. Provides an optional `AND` mode.", "references": [19] },
+        { "name": "croner (JS/TS)", "compliance": { "1.0": "full", "1.1": "partial", "1.2": "partial", "1.3": "full", "1.4": "full" }, "notes": "Defaults to OCPS `OR` logic. Nicknames are case-insensitive (`@Daily` is accepted). `?` is for substitution. Provides an optional `AND` mode.", "references": [19] },
         { "name": "node-schedule", "compliance": { "1.0": "full", "1.1": "none", "1.2": "partial", "1.3": "none", "1.4": "none" }, "notes": "Supports seconds but no year field, nicknames or other extended syntax." },
         { "name": "node-cron", "compliance": { "1.0": "full", "1.1": "none", "1.2": "partial", "1.3": "none", "1.4": "none" }, "notes": "Supports seconds. No year field." },
         { "name": "cron (npm)", "compliance": { "1.0": "full", "1.1": "none", "1.2": "partial", "1.3": "none", "1.4": "none" }, "notes": "Supports seconds. No year field.", "references": [20, 21] },

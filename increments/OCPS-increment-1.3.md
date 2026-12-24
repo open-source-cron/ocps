@@ -63,4 +63,27 @@ The `W` character can be used in the `Day of Month` field to find the closest we
 * **Month Boundary Example (`1W`):** `0 12 1W * *` will trigger at noon on the closest weekday to the 1st of the month.
     * If the 1st is a Saturday, it triggers on **Monday the 3rd**, as moving to the previous month is not allowed.
 
-* **Constraint:** The `W` character is a modifier for a single day and cannot be used with ranges or lists. For example, `1-15W` is an invalid pattern.
+* **Constraint:** `W` modifies a single day number (1-31). It cannot be combined with a range, a step or a wildcard: `1-15W`, `1W/2`, `*/5W` and `*W` are invalid, as are `W` on its own and day numbers outside 1-31 (such as `0W` or `32W`).
+
+* **Lists:** A `W`-modified day can be an item in a list. Each item is evaluated on its own, as for any other list (see OCPS 1.0), and the field matches the union of the items. A list can also contain plain values, ranges, `L` and `LW`.
+    * **Example:** `0 12 1W,15W,LW * *` triggers at noon on the weekdays closest to the 1st and the 15th, and on the last weekday of the month.
+    * If two items resolve to the same day (for example `1W,2W` when the 1st is a Saturday), the job runs once on that day.
+
+#### 4.3.1. Behavior with Non-Existing Days
+
+When the `W` modifier is used with a day number that does not exist in a particular month (e.g., `31W` in February), the pattern **will not match any date in that month**. The job will simply not be scheduled to run during those months.
+
+* **Example:** `0 12 31W * *` triggers at noon on the nearest weekday to the 31st.
+    * In months with 31 days (Jan, Mar, May, Jul, Aug, Oct, Dec), it triggers on the closest weekday **within that month**:
+        * If the 31st is a weekday (Mon–Fri), it triggers on the 31st.
+        * If the 31st is a Saturday, it triggers on Friday the 30th.
+        * If the 31st is a Sunday, it **cannot** move to Monday the 1st (next month), so it triggers on Friday the 29th.
+    * In months with fewer days (Feb, Apr, Jun, Sep, Nov), the pattern does not match and the job does not run.
+
+To schedule on the last weekday of every month regardless of month length, combine `L` and `W` as `LW`:
+
+* **Token form (`LW`):** In the `Day of Month` field, `LW` is a single, reserved token that means "the last weekday of the month." It is not interpreted as `L` applied to a `W`-modified day number.
+* **Example:** `0 12 LW * *` triggers at noon on the last weekday of the month.
+    * If the last day is a weekday, it triggers on that day.
+    * If the last day is a weekend, it triggers on the preceding Friday.
+* **Invalid combinations:** In the `Day of Month` field, `LW` is valid only as a whole list item. Other `L`/`W` combinations (such as `1LW`, `L1W`, `LLW` or `WL`), and ranges or steps that involve `L`, `LW` or a `W`-modified day (such as `L-LW` or `LW/2`), are INVALID and **MUST NOT** be accepted by compliant parsers.
